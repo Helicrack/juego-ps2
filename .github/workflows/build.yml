@@ -1,0 +1,20 @@
+name: Build PS2 ELF
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ps2dev/ps2dev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export GSKIT=$PS2DEV/gsKit
+          export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin
+          make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ps2-elf
+          path: GAME.ELF
