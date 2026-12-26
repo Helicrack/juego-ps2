@@ -9,11 +9,10 @@ int main(void) {
     gsGlobal->ZBuffering = GS_SETTING_OFF;
 
     dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC,
-                D_CTRL_PD_OFF, D_CTRL_TQ_ON, D_CTRL_SD_OFF);
+                D_CTRL_PD_MODE, 0, 0);
     dmaKit_chan_init(DMA_CHANNEL_GIF);
 
     gsKit_init_screen(gsGlobal);
-    gsKit_mode_switch(gsGlobal, GS_INIT_DI);
 
     float x = 280.0f, y = 200.0f, vx = 3.0f, vy = 2.0f;
     u64 fondo = GS_SETREG_RGBAQ(0x14, 0x18, 0x24, 0x80, 0x00);
