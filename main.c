@@ -19,7 +19,8 @@ int main(void) {
     u64 cubo  = GS_SETREG_RGBAQ(0x38, 0xE8, 0x9E, 0x80, 0x00);
 
     while (1) {
-        x += vx; y += vy;
+        x += vx;
+        y += vy;
         if (x < 40.0f || x > 560.0f) vx = -vx;
         if (y < 40.0f || y > 390.0f) vy = -vy;
 
@@ -28,5 +29,6 @@ int main(void) {
         gsKit_queue_exec(gsGlobal);
         gsKit_sync_flip(gsGlobal);
     }
+
     return 0;
 }
