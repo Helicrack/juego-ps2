@@ -9,7 +9,7 @@ int main(void) {
     gsGlobal->ZBuffering = GS_SETTING_OFF;
 
     dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC,
-                D_CTRL_PD_MODE, 0, 0);
+                0, 0, 0);
     dmaKit_chan_init(DMA_CHANNEL_GIF);
 
     gsKit_init_screen(gsGlobal);
